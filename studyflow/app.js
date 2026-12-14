@@ -272,16 +272,16 @@ function vHoje() {
   const wk = S.tasks.filter(t => t.due && diffDays(t.due) >= -6 && diffDays(t.due) <= 7);
   const pct = wk.length ? Math.round(wk.filter(t => t.done).length / wk.length * 100) : 0;
   const nx = p.find(t => diffDays(t.due) >= 0);
-  const C = 2 * Math.PI * 34;
-  let next = '';
+    let next = '';
   if (nx) {
     const [c1, c2] = colorOf(nx.courseId), n = diffDays(nx.due);
     next = `<div class="next" style="--c1:${c1};--c2:${c2}" data-open="${esc(nx.id)}" role="button" tabindex="0"><small>Próxima entrega · ${esc(courseName(nx.courseId))}</small><h2>${esc(nx.title)}</h2><div class="cd"><span>${n === 0 ? 'É hoje!' : n === 1 ? 'Amanhã' : `Faltam ${n} dias`}</span><span>${longDate(nx.due)}${nx.time ? ' · ' + nx.time : ''}</span></div></div>`;
   }
   const sub = !S.tasks.length ? 'Vamos organizar seus estudos.' : !p.length ? 'Tudo em dia. Bom trabalho!' : tod.length ? `Você tem ${tod.length} entrega${tod.length > 1 ? 's' : ''} para hoje.` : `${p.length} atividade${p.length > 1 ? 's' : ''} pendente${p.length > 1 ? 's' : ''}.`;
-  return `<section class="hero"><canvas id="aurora" aria-hidden="true"></canvas>
-      <div class="ring" aria-label="Semana ${pct}% concluída"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" stroke="rgba(255,255,255,.15)"/><circle cx="42" cy="42" r="34" stroke="url(#rg)" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg><b>${pct}%</b><small>da semana</small></div>
-      <p class="hi">${hi}${S.name ? ', ' + esc(S.name) : ''} · ${longDate(key(today()))}</p><h1>${tod.length ? 'Foco no hoje' : 'Seu dia de estudos'}</h1><p>${sub}</p></section>
+  return `<section class="hero">
+      <p class="hi">${longDate(key(today())).replace(/^./, c => c.toUpperCase())}</p>
+      <h1>${hi}${S.name ? ', ' + esc(S.name) : ''}</h1><p class="lead">${sub}</p>
+      <div class="prog" aria-label="Semana ${pct}% concluída"><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}% da semana</span></div></section>
     ${!S.lastSync && !S.tasks.length ? connectCard() : ''}
     <div class="stats"><div class="stat t"><b>${week.length + tod.length + tom.length}</b><span>para os próximos 7 dias</span></div><div class="stat g"><b>${provas.length}</b><span>${provas.length === 1 ? 'prova' : 'provas'} em 2 semanas</span></div><div class="stat r"><b>${late.length}</b><span>${late.length === 1 ? 'atrasada' : 'atrasadas'}</span></div></div>
     ${next}
