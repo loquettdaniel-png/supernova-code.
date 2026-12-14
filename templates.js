@@ -10,6 +10,144 @@ window.SNC_TEMPLATES = (() => {
 </head>`;
 
   return {
+    teste: {
+      name: 'Teste do navegador',
+      desc: 'Site que confere se tudo funciona ao abrir no navegador.',
+      files: {
+        'index.html': `${head('Teste Supernova')}
+<body>
+  <main>
+    <div class="nova"></div>
+    <h1>Funcionou! 🚀</h1>
+    <p class="sub">Este site foi feito no <b>Supernova Code</b>.</p>
+
+    <section class="card">
+      <h2>Verificações</h2>
+      <ul id="testes"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Botão de teste</h2>
+      <button id="btn">Toque aqui</button>
+      <p>Toques: <strong id="toques">0</strong></p>
+    </section>
+
+    <section class="card">
+      <h2>Seu aparelho</h2>
+      <p id="info"></p>
+      <p>Hora agora: <strong id="relogio"></strong></p>
+    </section>
+
+    <a class="link" href="pagina2.html">Testar outra página →</a>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+`,
+        'pagina2.html': `${head('Página 2')}
+<body>
+  <main>
+    <h1>Página 2 ✅</h1>
+    <p class="sub">Os links entre páginas estão funcionando.</p>
+    <a class="link" href="index.html">← Voltar</a>
+  </main>
+</body>
+</html>
+`,
+        'style.css': `* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  color: #f2eeff;
+  background: radial-gradient(circle at 50% 0%, #3a1150, #07060d 70%);
+}
+
+main { max-width: 560px; margin: auto; padding: 32px 20px; text-align: center; }
+
+.nova {
+  width: 120px; height: 120px; margin: 0 auto 16px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffd27a 20%, #ff3d8b 45%, transparent 70%);
+  animation: pulsar 2s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% { transform: scale(1.25); filter: hue-rotate(40deg); }
+}
+
+h1 { font-size: 2.4rem; margin: 0; }
+.sub { color: #c9bfe8; }
+
+.card {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: 6px 0; }
+
+button {
+  width: 100%; padding: 14px; border: 0; border-radius: 14px;
+  font-size: 1.1rem; font-weight: bold; color: #fff;
+  background: linear-gradient(120deg, #ff8a3d, #ff3d8b);
+}
+
+.link {
+  display: inline-block; margin-top: 8px; padding: 12px 20px;
+  border-radius: 999px; background: #3de0ff; color: #07060d;
+  font-weight: bold; text-decoration: none;
+}
+`,
+        'script.js': `const testes = document.querySelector('#testes');
+
+function check(nome, ok) {
+  const li = document.createElement('li');
+  li.textContent = (ok ? '✅ ' : '❌ ') + nome;
+  testes.append(li);
+}
+
+check('HTML carregou', true);
+check('CSS aplicado', getComputedStyle(document.body).backgroundImage !== 'none');
+check('JavaScript rodando', true);
+
+let salvou = false;
+try {
+  localStorage.setItem('teste', 'ok');
+  salvou = localStorage.getItem('teste') === 'ok';
+} catch (e) {}
+check('Salvar dados (localStorage)', salvou);
+
+const fora = window.parent === window;
+check(fora ? 'Aberto direto no navegador' : 'Aberto na visualização do app', true);
+
+let toques = 0;
+document.querySelector('#btn').addEventListener('click', () => {
+  toques++;
+  document.querySelector('#toques').textContent = toques;
+  console.log('Toque número', toques);
+});
+
+document.querySelector('#info').textContent =
+  'Tela: ' + innerWidth + ' × ' + innerHeight + ' px';
+
+function relogio() {
+  document.querySelector('#relogio').textContent = new Date().toLocaleTimeString('pt-BR');
+}
+relogio();
+setInterval(relogio, 1000);
+
+console.log('Site de teste carregado!');
+`
+      }
+    },
+
     blank: {
       name: 'Em branco',
       desc: 'HTML, CSS e JavaScript prontos para começar.',
