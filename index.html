@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Supernova Code</title>
+<meta name="claude:search" content="Supernova Code is a mobile code editor app for writing HTML, CSS and JavaScript on a phone, with syntax highlighting, multiple files, live preview, a JavaScript console and a button to open the site in the browser. It has a deep-space look with an animated supernova and can be installed to the home screen as an app. Similar to a pocket IDE or online code playground.">
+<meta name="theme-color" content="#07060d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Supernova">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" data-screen="home">
+
+  <section id="home">
+    <header class="hero">
+      <canvas id="nova" aria-hidden="true"></canvas>
+      <div class="brand">
+        <h1>Supernova Code</h1>
+        <p>Seu estúdio de programação no bolso. Escreva HTML, CSS e JavaScript e veja o resultado na hora.</p>
+        <div class="cta">
+          <button id="newBtn" class="btn pri"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo projeto</button>
+          <button id="installBtn" class="btn ghost"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Instalar app</button>
+        </div>
+      </div>
+    </header>
+    <main class="home-main">
+      <div class="row-h">
+        <h2>Seus projetos</h2>
+        <div class="row-a">
+          <button class="ib" id="importBtn" aria-label="Importar backup" title="Importar backup"><svg viewBox="0 0 24 24"><path d="M12 21V9m0 0-5 5m5-5 5 5M5 3h14"/></svg></button>
+          <button class="ib" id="setBtnH" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        </div>
+      </div>
+      <ul id="plist"></ul>
+      <p class="foot">Seus projetos ficam salvos neste aparelho. Use o backup para levar para outro.</p>
+    </main>
+  </section>
+
+  <section id="editor">
+    <header class="ebar">
+      <button class="ib" id="backBtn" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="pname" id="pname"></button>
+      <span class="saved" id="saved">Salvo</span>
+      <button class="ib run" id="runBtn" aria-label="Executar" title="Executar (Ctrl+Enter)"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" class="fill"/></svg></button>
+      <button class="ib" id="openBtn" aria-label="Abrir no navegador" title="Abrir no navegador"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+      <button class="ib" id="moreBtn" aria-label="Mais opções"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" class="fill"/><circle cx="12" cy="12" r="1.4" class="fill"/><circle cx="12" cy="19" r="1.4" class="fill"/></svg></button>
+    </header>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="work" id="work" data-view="code">
+      <div class="pane code-pane">
+        <div class="find" id="find" hidden>
+          <input id="fq" placeholder="Buscar" autocomplete="off" spellcheck="false">
+          <input id="fr" placeholder="Substituir por" autocomplete="off" spellcheck="false">
+          <button id="fNext">Próximo</button>
+          <button id="fRep">Trocar</button>
+          <button id="fAll">Trocar todos</button>
+          <button class="ib sm" id="fClose" aria-label="Fechar busca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="ed" id="ed">
+          <pre class="gut" id="gut" aria-hidden="true"></pre>
+          <div class="area">
+            <pre class="hl" aria-hidden="true"><code id="hl"></code></pre>
+            <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código"></textarea>
+          </div>
+        </div>
+        <div class="keys" id="keys"></div>
+      </div>
+      <div class="pane prev-pane">
+        <div class="pbar">
+          <span class="dot"></span>
+          <select id="pageSel" aria-label="Página"></select>
+          <button class="ib sm" id="reloadBtn" aria-label="Recarregar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+        </div>
+        <iframe id="frame" title="Visualização" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-pointer-lock"></iframe>
+      </div>
+      <div class="pane con-pane">
+        <div class="chead"><b>Console</b><button id="clearCon">Limpar</button></div>
+        <div id="log" class="log"></div>
+        <form id="cform" class="cform"><span>›</span><input id="cin" placeholder="Digite JavaScript e aperte Enter" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+      </div>
+    </div>
+    <nav class="seg" id="seg">
+      <button data-v="code" aria-pressed="true">Código</button>
+      <button data-v="preview">Visualizar</button>
+      <button data-v="console">Console <b id="errc" hidden></b></button>
+    </nav>
+  </section>
+</div>
+
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script src="nova.js"></script>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
