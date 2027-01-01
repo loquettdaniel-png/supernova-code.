@@ -1,7 +1,7 @@
 {
   "name": "Supernova Code",
   "short_name": "Supernova",
-  "description": "Editor de código para programar HTML, CSS e JavaScript no celular.",
+  "description": "Estúdio de programação no celular e no computador: sites, Python, JavaScript, Lua, Zelt e código colorido de qualquer linguagem.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
