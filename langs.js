@@ -1,6 +1,6 @@
 /* Supernova Code · cores para o código de muitas linguagens */
 (function () {
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const W = s => new Set(s.split(' '));
 
   // comentários, textos, números, palavras, sinais
